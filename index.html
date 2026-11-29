@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Un Momento Para Ti | Peluquería y Estética</title>
+    <style>
+        /* Paleta femenina y elegante */
+        :root {
+            --primary: #c59b6d;      /* Dorado suave */
+            --accent: #e8c5c8;       /* Rosa empolvado */
+            --dark: #2c2526;         /* Carbón cálido */
+            --light: #fdfaf8;        /* Blanco crema */
+            --gray: #6e6566;
+            --whatsapp: #25D366;
+            --instagram: #E1306C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: rgba(253, 250, 248, 0.96);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            line-height: 1.1;
+        }
+
+        .logo-main {
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: var(--primary);
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: var(--dark);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Portada (Hero) */
+        .hero {
+            position: relative;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            margin-top: 60px;
+            overflow: hidden;
+            background-color: #3d2c2e;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(0.65);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-slogan {
+            font-size: 1.6rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            color: #fff8f8;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 13px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            transition: transform 0.2s, opacity 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+
+        .btn:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 80px 8%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            text-align: center;
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+        }
+
+        /* Galería de trabajos */
+        .gallery-section {
+            background-color: #f7ecee;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 320px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            background-color: #ead6d9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(44, 37, 38, 0.85));
+            color: white;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Ubicación y Contacto Directo */
+        .location-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            align-items: center;
+        }
+
+        .info-box h3 {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .info-box p {
+            margin-bottom: 10px;
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e0d6d7;
+            height: 320px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: #e8c5c8;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero-slogan { font-size: 1.3rem; }
+            nav ul { display: none; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <a href="#" class="logo">
+            <span class="logo-main">AS</span>
+            <span class="logo-sub">Un momento para ti</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto y Ubicación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Portada con tu foto portada.jpg -->
+    <section id="inicio" class="hero">
+        <img src="portada.jpg" alt="AS Un Momento Para Ti" class="hero-bg">
+        
+        <div class="hero-content">
+            <img src="logo.png" alt="AS Estética y Peluquería" class="hero-logo">
+            <div class="hero-slogan">Un momento para ti</div>
+            <p>Especialistas en colorimetría, cuidado capilar, manicuría y estética en un espacio creado para desconectar y realzar tu belleza.</p>
+            <a href="https://wa.me/59894960517" target="_blank" class="btn btn-whatsapp">
+                💬 Consultar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <h2>Servicios & Estética</h2>
+        <p class="section-subtitle">Utilizamos productos de primera línea para cuidar tu cabello y tu piel.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Balayage & Color</h3>
+                <p>Iluminación personalizada, babylights, cobertura de canas y matización sin daño.</p>
+            </div>
+            <div class="service-card">
+                <h3>Corte & Brushing</h3>
+                <p>Diagnóstico capilar, lavado nutritivo, corte de puntas o cambio de look y peinado.</p>
+            </div>
+            <div class="service-card">
+                <h3>Alisados & Nutrición</h3>
+                <p>Botox capilar, keratina orgánica y rituales de hidratación profunda.</p>
+            </div>
+            <div class="service-card">
+                <h3>Manicuría & Cejas</h3>
+                <p>Esmaltado semipermanente, kapping, perfilado de cejas y lifting de pestañas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Trabajos -->
+    <section id="galeria" class="gallery-section">
+        <h2>Nuestros Trabajos</h2>
+        <p class="section-subtitle">Algunos de los resultados realizados en nuestro salón. Mira más en nuestro Instagram.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="balayage.jpeg" alt="Balayage y peinado">
+                <div class="gallery-overlay">
+                    <h4>Balayage Dorado</h4>
+                    <p>Iluminación natural y ondas suaves</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="corte y brillo.jpeg" alt="Corte y brillo">
+                <div class="gallery-overlay">
+                    <h4>Corte & Brillo</h4>
+                    <p>Tratamiento de keratina y puntas sanas</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="manicura.jpg" alt="Manicuría estética">
+                <div class="gallery-overlay">
+                    <h4>Manicuría Semipermanente</h4>
+                    <p>Diseño minimalista en tonos nude</p>
+                </div>
+                        </div>
+            <div class="gallery-item">
+                <img src="color fantasia.jpeg" alt="Colorimetría">
+                <div class="gallery-overlay">
+                    <h4>Coloración & Nutrición</h4>
+                    <p>Cuidado capilar profesional</p>
+                </div>
+            </div>
+           <div class="gallery-item">
+               <img src="coloracion vegetal.jpeg" alt="Coloración vegetal">
+               <div class="gallery-overlay">
+                    <h4>Coloración Vegetal</h4>
+                    <p>Nutrición y brillo natural</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="cera.jpg" alt="Depilación con cera sistema español">
+                <div class="gallery-overlay">
+                    <h4>Depilación con Cera Sistema Español</h4>
+                    <p>Suavidad duradera y cuidado para tu piel</p>
+                </div>
+            </div>
+
+             <div class="gallery-item">
+                <img src="peinado.jpeg" alt="Peinados sociales y para eventos">
+                <div class="gallery-overlay">
+                    <h4>Peinados</h4>
+                    <p>Estilos elegantes y modernos para cada ocasión especial</p>
+                </div>
+             </div> 
+
+            <div class="gallery-item">
+                <img src="progresivo.jpeg" alt="Brushing progresivo con células madres">
+                <div class="gallery-overlay">
+                    <h4>Brushing progresivo con células madres</h4>
+                    <p>Alisado, nutrición profunda y brillo extremo para revitalizar tu cabello</p>
+                </div>
+            </div>
+
+          <div class="gallery-item">
+                <img src="rulos.jpeg" alt="Definición y armado de rulos">
+                <div class="gallery-overlay">
+                    <h4>Rulos y Ondas</h4>
+                    <p>Definición natural, volumen y movimiento duradero para realzar tu estilo</p>
+                </div>
+            </div>
+
+         <div class="gallery-item">
+                <img src="semi recogido.jpeg" alt="Peinados semi recogidos para eventos">
+                <div class="gallery-overlay">
+                    <h4>Semi Recogidos</h4>
+                    <p>El equilibrio perfecto entre soltura y elegancia para lucir en cualquier evento</p>
+                </div>
+            </div>
+
+
+
+               </section>
+
+    <!-- Ubicación y Contacto Directo -->
+    <section id="contacto">
+        <h2>Agenda tu Turno y Visítanos</h2>
+        <p class="section-subtitle">Escríbenos directamente por WhatsApp o Instagram para coordinar tu cita y recibir asesoramiento.</p>
+        <div class="location-container">
+            <!-- Información y Botones Sociales -->
+            <div class="info-box">
+                <h3>Horarios de Atención solo con previa coordinación</h3>
+                
+                <br>
+                <h3>Ubicación y Contacto</h3>
+                <p>📍 Bv. Batlle y Ordóñez 2189 Loc.001 Edicio Altos del Buceo</p>
+                <p>📱 094 960 517</p>
+                <p>📸 @as.unmomentoparati</p>
+                
+               <!-- Botones directos de contacto -->
+             <div class="social-buttons">
+                  <a href="https://wa.me/59894960517" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                     WhatsApp
+                 </a>
+                 <a href="https://instagram.com/as.unmomentoparati" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+                    Instagram
+                </a>
+             </div>
+          </div>
+
+            <!-- Mapa integrado -->
+            <div class="map-container">
+             <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.735880058559!2d-56.136486999999995!3d-34.8879781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!          1s0x959f8149da9cd981%3A0x9fee7b7c8357b1ef!2sAS%20Servicios%20Profesionales!5e0!3m2!1ses!2suy!4v1795982285953!5m2!1ses!2suy" 
+    width="100%" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+  </div>
+  
+  </section>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/59894960517" class="whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">
+        💬
+    </a>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 AS Un Momento Para Ti. Síguenos en <a href="https://instagram.com" target="_blank">@as.unmomentoparati</a></p>
+    </footer>
+
+</body>
+</html>
